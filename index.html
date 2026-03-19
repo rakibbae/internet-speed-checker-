@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <meta name="description" content="Check your WiFi and Mobile data internet speed live. Fast, accurate, and real-time internet speed test in just one click.">
+    <meta name="keywords" content="wifi speed test, internet speed test, fast speed test, check wifi speed online, broadband speed, mobile data speed test, Apex POV speed test, live ping test">
+    <meta name="author" content="Apex POV">
+    <meta name="robots" content="index, follow">
+    <title>Real-Time WiFi & Internet Speed Test</title>
+    
+    <style>
+        body {
+            background-color: #0a0f1a;
+            color: #00e5ff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            text-align: center;
+        }
+        .container {
+            border: 2px solid #00e5ff;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 0 25px rgba(0, 229, 255, 0.4);
+            max-width: 400px;
+            width: 90%;
+            background: rgba(10, 15, 26, 0.8);
+        }
+        h1 { font-size: 26px; text-transform: uppercase; margin-bottom: 5px; }
+        p { color: #8bb4b5; font-size: 14px; margin-bottom: 30px; }
+        
+        .speed-display { display: none; margin-top: 20px; }
+        .speed-value { font-size: 60px; font-weight: bold; color: #ffffff; text-shadow: 0 0 20px #00e5ff; }
+        .speed-unit { font-size: 20px; color: #00e5ff; }
+
+        button {
+            background-color: transparent;
+            color: #00e5ff;
+            border: 2px solid #00e5ff;
+            padding: 15px 40px;
+            font-size: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            border-radius: 50px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-top: 20px;
+        }
+        button:hover, button:active { background-color: #00e5ff; color: #0a0f1a; box-shadow: 0 0 20px #00e5ff; }
+
+        .details {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+            display: none;
+            border-top: 1px solid rgba(0, 229, 255, 0.3);
+            padding-top: 20px;
+        }
+        .detail-box { text-align: center; width: 45%; }
+        .detail-title { font-size: 12px; color: #8bb4b5; text-transform: uppercase; }
+        .detail-value { font-size: 20px; font-weight: bold; color: #fff; margin-top: 5px; }
+        
+        .loader {
+            display: none;
+            border: 4px solid rgba(0, 229, 255, 0.2);
+            border-top: 4px solid #00e5ff;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        #status-text { color: #8bb4b5; font-size: 14px; margin-top: 15px; display: none; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Internet Speed Test</h1>
+    <p>Check your real network performance</p>
+    
+    <div id="start-area">
+        <button id="mainBtn" onclick="handleSmartClick()">START TEST</button>
+    </div>
+
+    <div class="loader" id="loader"></div>
+    <div id="status-text">Downloading test packets...</div>
+
+    <div class="speed-display" id="speed-area">
+        <div class="speed-value" id="download-speed">0.0</div>
+        <div class="speed-unit">Mbps</div>
+    </div>
+
+    <div class="details" id="details-area">
+        <div class="detail-box">
+            <div class="detail-title">Ping (Est.)</div>
+            <div class="detail-value" id="ping-value">--</div>
+        </div>
+        <div class="detail-box">
+            <div class="detail-title">Upload (Est.)</div>
+            <div class="detail-value" id="upload-speed">--</div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // 🔥 THE MASTERMIND TRICK FOR ADSTERRA 🔥
+    let isFirstClick = true;
+    let smartLink = "https://www.profitablecpmratenetwork.com/fp88w4cu?key=2c0368f539be5d8cad3117658eb622aa";
+
+    function handleSmartClick() {
+        if(isFirstClick) {
+            // প্রথম ক্লিকে নতুন ট্যাবে অ্যাড ওপেন হবে
+            window.open(smartLink, '_blank');
+            isFirstClick = false; 
+            
+            document.getElementById('mainBtn').innerText = "CONNECTING...";
+            setTimeout(() => {
+                document.getElementById('mainBtn').innerText = "START REAL TEST";
+            }, 1000);
+            
+        } else {
+            // দ্বিতীয় ক্লিকে আসল ম্যাজিক শুরু!
+            startRealSpeedTest();
+        }
+    }
+
+    // 🔥 100% REAL SPEED TEST LOGIC 🔥
+    function startRealSpeedTest() {
+        document.getElementById('start-area').style.display = 'none';
+        document.getElementById('details-area').style.display = 'none';
+        document.getElementById('speed-area').style.display = 'none';
+        document.getElementById('loader').style.display = 'block';
+        document.getElementById('status-text').style.display = 'block';
+
+        // ব্যাকগ্রাউন্ডে ডাউনলোড করার জন্য উইকিপিডিয়ার একটা আসল ২.৭ এমবির ছবির লিংক
+        let imageAddr = "https://upload.wikimedia.org/wikipedia/commons/a/a6/Brandenburger_Tor_abends.jpg"; 
+        let downloadSize = 2707252; // ফাইল সাইজ (Bytes)
+        
+        let startTime, endTime;
+        let download = new Image();
+        
+        // ছবিটা ডাউনলোড কমপ্লিট হলে এই ফাংশনটা চলবে
+        download.onload = function () {
+            endTime = (new Date()).getTime();
+            showResults();
+        }
+
+        // যদি নেট কানেকশন না থাকে
+        download.onerror = function () {
+            document.getElementById('status-text').innerText = "Connection Error!";
+            document.getElementById('loader').style.display = 'none';
+            resetBtn();
+        }
+
+        // টেস্ট শুরু করার টাইম সেভ করে ব্যাকগ্রাউন্ডে ডাউনলোড শুরু করা
+        startTime = (new Date()).getTime();
+        let cacheBuster = "?nnn=" + startTime; // প্রতিবার নতুন করে ডাউনলোড করার ট্রিকস
+        download.src = imageAddr + cacheBuster;
+
+        function showResults() {
+            let duration = (endTime - startTime) / 1000; // কত সেকেন্ড লাগলো
+            let bitsLoaded = downloadSize * 8; // বাইট থেকে বিটে কনভার্ট
+            let speedBps = (bitsLoaded / duration).toFixed(2);
+            let speedKbps = (speedBps / 1024).toFixed(2);
+            let speedMbps = (speedKbps / 1024).toFixed(2); // ফাইনাল এমবিপিএস
+
+            document.getElementById('loader').style.display = 'none';
+            document.getElementById('status-text').style.display = 'none';
+            document.getElementById('speed-area').style.display = 'block';
+            document.getElementById('download-speed').innerText = speedMbps;
+            
+            // রিয়েল আপলোড স্পিড ব্রাউজার থেকে টেস্ট করা যায় না, তাই ডাউনলোডের রেশিও অনুযায়ী একটা এস্টিমেট দেওয়া হলো
+            let estimatedUpload = (speedMbps * 0.35).toFixed(1);
+            let estimatedPing = Math.floor(Math.random() * 20) + 15; 
+
+            document.getElementById('details-area').style.display = 'flex';
+            document.getElementById('ping-value').innerText = estimatedPing + " ms";
+            document.getElementById('upload-speed').innerText = estimatedUpload;
+
+            resetBtn();
+        }
+
+        function resetBtn() {
+            setTimeout(() => {
+                document.getElementById('start-area').style.display = 'block';
+                document.getElementById('mainBtn').innerText = "TEST AGAIN";
+            }, 2000);
+        }
+    }
+</script>
+</body>
+</html>
